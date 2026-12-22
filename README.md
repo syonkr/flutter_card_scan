@@ -45,7 +45,5 @@ if (card != null) {
 
 ## License
 
-This plugin is MIT licensed. The iOS CardScan framework it downloads has its own
-[license](https://github.com/getbouncer/cardscan-ios/blob/2.0.9/LICENSE), which limits commercial use to 90 days,
-while its [README](https://github.com/getbouncer/cardscan-ios#readme) says the SDK has been free of charge since January 1, 2022.
-Check these terms before using it in production.
+MIT. The iOS engine, Bouncer CardScan, was also
+[relicensed under MIT by Stripe](https://github.com/getbouncer/cardscan-ios/blob/master/LICENSE) in June 2022.
