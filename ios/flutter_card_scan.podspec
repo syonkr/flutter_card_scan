@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'flutter_card_scan'
-  s.version          = '1.0.2'
+  s.version          = '1.1.0'
   s.summary          = 'A flutter plugin with getbouncer card scan plugin integration'
   s.description      = <<-DESC
 A flutter plugin with getbouncer card scan plugin integration
