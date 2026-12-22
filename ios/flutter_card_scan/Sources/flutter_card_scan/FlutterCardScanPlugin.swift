@@ -2,14 +2,14 @@ import Flutter
 import UIKit
 import CardScan
 
-public class SwiftFlutterCardScanPlugin: UIViewController, FlutterPlugin {
+public class FlutterCardScanPlugin: UIViewController, FlutterPlugin {
   var mainResult:FlutterResult?
   var cardScanConfiguration = CardScanConfiguration()
   static var apiKey = "SP-wehkNs6BHT7aVv-ASxAH5YuTyEXX6"
     
   public static func register(with registrar: FlutterPluginRegistrar) {
     let channel = FlutterMethodChannel(name: "flutter_card_scan", binaryMessenger: registrar.messenger())
-    let instance = SwiftFlutterCardScanPlugin()
+    let instance = FlutterCardScanPlugin()
     registrar.addMethodCallDelegate(instance, channel: channel)
     ScanViewController.configure(apiKey: apiKey);
   }
@@ -38,7 +38,7 @@ public class SwiftFlutterCardScanPlugin: UIViewController, FlutterPlugin {
   }
 }
 
-extension SwiftFlutterCardScanPlugin: FullScanStringsDataSource {
+extension FlutterCardScanPlugin: FullScanStringsDataSource {
     public func scanCard() -> String { return cardScanConfiguration.scanCardString }
     public func positionCard() -> String { return cardScanConfiguration.positionCardString }
     public func backButton() -> String { return cardScanConfiguration.backButtonString }
@@ -48,7 +48,7 @@ extension SwiftFlutterCardScanPlugin: FullScanStringsDataSource {
     public func denyPermissionButton() -> String { return cardScanConfiguration.denyPermissionButtonString }
 }
 
-extension SwiftFlutterCardScanPlugin: ScanDelegate {
+extension FlutterCardScanPlugin: ScanDelegate {
    public func userDidSkip(_ scanViewController: ScanViewController) {
        self.mainResult?(nil)
        UIApplication.shared.keyWindow?.rootViewController?.dismiss(

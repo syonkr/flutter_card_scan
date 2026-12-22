@@ -63,9 +63,9 @@ class FlutterCardScanPlugin: FlutterPlugin, MethodCallHandler, ActivityAware {
             when (result) {
                 is CardScanSheetResult.Completed -> scanResult?.success(CardInfo(
                         cardNumber = result.scannedCard.pan ?: "",
-                        cardHolderName = "",
-                        expiryYear = "",
-                        expiryMonth = "",
+                        cardHolderName = null,
+                        expiryYear = null,
+                        expiryMonth = null,
                     ).dictionary())
                 is CardScanSheetResult.Canceled -> scanResult?.success(null)
                 is CardScanSheetResult.Failed -> scanResult?.success(null)

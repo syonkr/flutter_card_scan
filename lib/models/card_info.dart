@@ -9,12 +9,9 @@ class CardInfo {
     if (map['cardHolderName'] != null) {
       _cardHolderName = map['cardHolderName'] as String;
     }
-    if (map['expiryYear'] != null) {
-      _expiryYear = int.parse(map['expiryYear']! as String);
-    }
-    if (map['expiryMonth'] != null) {
-      _expiryMonth = int.parse(map['expiryMonth'] as String);
-    }
+    // The native side sends an empty string when the expiry was not recognized.
+    _expiryYear = int.tryParse(map['expiryYear'] as String? ?? '');
+    _expiryMonth = int.tryParse(map['expiryMonth'] as String? ?? '');
   }
 
   Map<String, Object> get map => {
